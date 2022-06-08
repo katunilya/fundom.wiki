@@ -1,5 +1,3 @@
-# Pipeline patterns
-
 Pipeline is simple building block that just takes some input and produces some
 output which might be of different type and nature. Any common pattern among
 pipeline patterns is inherited from general transformation concept.
@@ -44,11 +42,7 @@ print(result)  # ["This", "is", "some", "body", "of", "the", "book..."]
 ## Enriching
 
 Enriching means that we add some more data from somewhere else to 
-currently processed data. There are 2 types of enriching:
-
-### Static Enriching
-
-We add some static value to the processed object of pipeline.
+currently processed data.
 
 ```py
 from toolz import curry
@@ -63,7 +57,3 @@ pipe(
    set_content(b"hello\n"),
 )
 ```
-
-### Dynamic Enriching
-
-We add some value that is calculated from processed by pipeline object
