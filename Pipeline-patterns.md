@@ -57,3 +57,19 @@ pipe(
    set_content(b"hello\n"),
 )
 ```
+
+It is often useful to write enriching transformations as higher-order functions (or curry them). Mostly we need object this is actually processed to be the last argument in such function. In Python it is kind of breaking change because we need to write getter/setter functions (destructuring/enriching).
+
+> We can possibly provide some general purpose way of working with such functions
+
+For Python `dict` it might be pretty simple.
+
+```py
+def dict_set(key: TKey, value: TValue, dct: dict[TKey, TValue]) -> dict[TKey, TValue]:
+   dct[key] = value
+   return dct
+
+def dict_get(key: TKey, dct: dict[TKey, TValue]) -> TValue | None:
+   return dct.get(key, None)
+```
+
