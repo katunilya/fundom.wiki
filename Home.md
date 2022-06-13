@@ -1,6 +1,10 @@
-Welcome to the `pymon` wiki!
+Welcome to the `fundom` wiki!
 
-`pymon` is aimed on providing simple and extensive set of features for developing systems with complex domain with functional programming.
+> Why `fundom`?
+>
+> It stands for "functional domain" as `fundom` is hugely inspired by series of talk on functional patterns and domain modelling by Scott Wlaschin and also hist book "Domain Modeling Made Functional: Tackle Software Complexity with Domain-Driven Design and F#"
+
+`fundom` is aimed on providing simple and extensive set of features for developing systems with complex domain with functional programming.
 
 ## Monads
 
@@ -10,9 +14,9 @@ Welcome to the `pymon` wiki!
 
 **Binding function** is some function that describes rules of applying **Container** to some function.
 
-### `Pipe` and `Future`
+### `pipe` and `future`
 
-Provides functionality for building sync pipelines. It provides 2 methods - `Pipe.then` (`<<`) and `Pipe.then_future` (`>>`) (see [proposal](https://github.com/katunilya/pymon/discussions/60)) that execute next function based on wrapped into `Pipe` variable. To exit `Pipe` and unpack use `Pipe.finish` method. `Future` doesn't require `finish` usage as it is unpacked via built-in `await` statement.
+Provides functionality for building sync pipelines. It provides 2 operator overloads - `<<` and `>>` (see [proposal](https://github.com/katunilya/pymon/discussions/60)) that execute next function based on wrapped into `pipe` variable. To exit `pipe` and unpack use `pipe.finish` method. `future` doesn't require `finish` usage as it is unpacked via built-in `await` statement.
 
 Basically pipe operator just swaps argument on the left with argument on the right. For example in F#:
 
@@ -28,11 +32,11 @@ let add a b = a + b
 // 3 |> add 5 3
 ```
 
-With `Pipe` and `Future` following can be achieved:
+With `pipe` and `future` following can be achieved:
 
 ```python
 result = await (
-   Pipe(b"http://...")
+   pipe(b"http://...")
    << query.take                # from byte representation of route take query part after '?'; returns `Pipe[bytes]`
    << query.bytes_to_dict       # convert byte string to dictionary representation of query; returns `Pipe[dict[str, str]]`
    << query.bind_to(FindUsers)  # insert dictionary values into pydantic model; returns `Pipe[FindUsers]`
@@ -40,7 +44,7 @@ result = await (
 )
 ```
 
-`Future` is mainly abstraction over asynchronous value. It allows to build async pipelines in sync context.
+`future` is mainly abstraction over asynchronous value. It allows to build async pipelines in sync context.
 
 ### `Maybe`
 
